@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
+import SiteLayout from "@/components/layout/SiteLayout";
 
 import "./globals.css";
-
 
 export const metadata: Metadata = {
   title: {
@@ -15,7 +15,6 @@ export const metadata: Metadata = {
   description:
     "YB creates immersive experiences through technology, media and production.",
 };
-
 
 export default function RootLayout({
   children,
@@ -32,13 +31,12 @@ export default function RootLayout({
       </head>
 
       <body>
-        <Header />
-
-        <main>
+        <SiteLayout
+          header={<Header />}
+          footer={<Footer />}
+        >
           {children}
-        </main>
-
-        <Footer />
+        </SiteLayout>
       </body>
     </html>
   );
